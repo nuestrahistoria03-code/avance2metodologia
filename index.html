@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Habilidades Lectoras I.E. San Juan de Arama</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para un gráfico interactivo robusto -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1.15rem;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0d9488 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .math-var {
+            font-family: Arial, Helvetica, sans-serif;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navbar Principal -->
+    <header class="bg-gradient-to-r from-slate-900 via-[#0f172a] to-teal-950 text-white shadow-xl sticky top-0 z-50 border-b border-teal-500/10">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-gradient-to-br from-teal-500 to-cyan-500 p-3 rounded-xl shadow-lg shadow-teal-500/20 shrink-0">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold tracking-widest bg-teal-500/20 text-teal-300 px-2.5 py-1 rounded uppercase">Doctorado en Educación UTEL</span>
+                        <span class="text-xs font-bold tracking-widest bg-cyan-500/20 text-cyan-300 px-2.5 py-1 rounded uppercase">Datos de Investigación</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">I.E. San Juan de Arama</h1>
+                </div>
+            </div>
+            
+            <div class="bg-slate-800/60 border border-slate-700/50 px-5 py-3 rounded-xl text-center md:text-right w-full sm:w-auto">
+                <p class="text-sm text-slate-300 font-medium">Habilidades Lectoras Iniciales</p>
+                <p class="text-xs text-teal-400 font-bold mt-1 uppercase tracking-wider">Muestra Experimental - Grado 6</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pestañas de Navegación Principal -->
+    <div class="bg-white border-b border-slate-200/80 shadow-sm sticky top-[108px] sm:top-[88px] z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex flex-wrap -mb-px justify-center md:justify-start gap-2 py-3" aria-label="Tabs">
+                <button onclick="switchMainTab('tab-overview')" id="btn-overview" class="flex items-center gap-2 px-5 py-3 text-base sm:text-lg font-bold rounded-xl transition-all duration-200 bg-teal-600 text-white shadow-md">
+                    📊 Vista General
+                </button>
+                <button onclick="switchMainTab('tab-regression')" id="btn-regression" class="flex items-center gap-2 px-5 py-3 text-base sm:text-lg font-bold rounded-xl transition-all duration-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100/80">
+                    📈 Gráfico y Simulador
+                </button>
+                <button onclick="switchMainTab('tab-database')" id="btn-database" class="flex items-center gap-2 px-5 py-3 text-base sm:text-lg font-bold rounded-xl transition-all duration-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100/80">
+                    📋 Matriz de Datos
+                </button>
+                <button onclick="switchMainTab('tab-pearson')" id="btn-pearson" class="flex items-center gap-2 px-5 py-3 text-base sm:text-lg font-bold rounded-xl transition-all duration-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100/80">
+                    📐 Operaciones Pearson y Covarianza
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-grow w-full">
+        
+        <!-- PESTAÑA 1: VISTA GENERAL -->
+        <section id="tab-overview" class="space-y-8 animate-fadeIn">
+            <!-- Banner de Variables -->
+            <div class="bg-gradient-to-r from-teal-800 to-cyan-900 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
+                <div class="flex flex-wrap gap-4 justify-center sm:justify-start">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/10 px-5 py-3 rounded-xl flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full bg-teal-400"></span>
+                        <span class="text-sm font-bold">Variable Predictora (<span class="math-var">X</span>): Velocidad (ppm)</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/10 px-5 py-3 rounded-xl flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
+                        <span class="text-sm font-bold">Variable Criterio (<span class="math-var">Y</span>): Comprensión (0-100 pts)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen de Métricas Clave -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- KPI 1: R de Pearson -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm flex flex-col justify-between border-t-4 border-t-teal-600 transition hover:shadow-md">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Coeficiente de Pearson</p>
+                            <h3 class="text-4xl sm:text-5xl font-black text-slate-900 mt-2 gradient-text" id="kpi-r"><span class="math-var">R</span> = 0.9812</h3>
+                        </div>
+                        <div class="bg-teal-50 text-teal-600 p-3 rounded-xl">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-sm text-teal-800 font-bold bg-teal-100/80 px-3 py-1 rounded-full" id="kpi-intensity-label">Correlación Perfecta</span>
+                        <span class="text-xs text-slate-400">Lineal Positiva</span>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Tamaño Muestral -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm flex flex-col justify-between border-t-4 border-t-cyan-600 transition hover:shadow-md">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Muestra</p>
+                            <h3 class="text-4xl sm:text-5xl font-black text-slate-900 mt-2" id="kpi-n"><span class="math-var">n</span> = 15</h3>
+                        </div>
+                        <div class="bg-cyan-50 text-cyan-600 p-3 rounded-xl">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-sm text-cyan-800 font-bold bg-cyan-100/80 px-3 py-1 rounded-full">Estudiantes</span>
+                        <span class="text-xs text-slate-400">I.E. San Juan</span>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Covarianza Poblacional -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm flex flex-col justify-between border-t-4 border-t-indigo-600 transition hover:shadow-md">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Covarianza (Sxy)</p>
+                            <h3 class="text-4xl sm:text-5xl font-black text-slate-900 mt-2" id="kpi-covariance">310.93</h3>
+                        </div>
+                        <div class="bg-indigo-50 text-indigo-600 p-3 rounded-xl">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-sm text-indigo-800 font-bold bg-indigo-100/80 px-3 py-1 rounded-full" id="kpi-cov-type">Asociación Directa</span>
+                        <span class="text-xs text-slate-400">Poblacional</span>
+                    </div>
+                </div>
+
+                <!-- KPI 4: Media Comprensión -->
+                <div class="glass-card p-6 rounded-2xl shadow-sm flex flex-col justify-between border-t-4 border-t-rose-600 transition hover:shadow-md">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Media Comprensión</p>
+                            <h3 class="text-4xl sm:text-5xl font-black text-slate-900 mt-2" id="kpi-mean-y">66.47 <span class="text-base font-normal text-slate-400">/100</span></h3>
+                        </div>
+                        <div class="bg-rose-50 text-rose-600 p-3 rounded-xl">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-sm text-rose-800 font-bold bg-rose-100/80 px-3 py-1 rounded-full" id="kpi-range-y">42 - 95 Puntos</span>
+                        <span class="text-xs text-slate-400">Rango Obtenido</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ecuación de Regresión Ajustada -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm max-w-xl mx-auto">
+                <div class="p-6 bg-teal-50 rounded-xl border border-teal-100 text-teal-900">
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-center text-teal-800">Ecuación de Regresión Lineal Obtenida:</h4>
+                    <p class="text-3xl font-black mt-2 font-mono text-center text-teal-700" id="overview-formula">
+                        <span class="math-var">Y</span> = 0.6469<span class="math-var">X</span> - 4.043
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PESTAÑA 2: GRÁFICO Y SIMULADOR -->
+        <section id="tab-regression" class="hidden space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Scatter Plot Box -->
+                <div class="glass-card p-6 sm:p-8 rounded-3xl shadow-sm lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                            <div>
+                                <h2 class="text-2xl font-extrabold text-slate-900">Diagrama de Dispersión</h2>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs font-bold bg-slate-50 border border-slate-200/60 px-4 py-2 rounded-xl">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-teal-500 border border-teal-600 shadow-sm inline-block"></span> Muestra (<span class="math-var" id="legend-n">n=15</span>)
+                                </span>
+                                <span class="flex items-center gap-2">
+                                    <span class="w-6 h-0.5 bg-rose-500 inline-block border-dashed"></span> Ajuste Lineal
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Chart Canvas Container -->
+                        <div class="relative h-[420px] w-full mt-4">
+                            <canvas id="readingChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t border-slate-100 text-sm text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-3">
+                        <p class="font-medium">Fórmula: <strong class="text-teal-700 font-mono" id="regression-formula-text"><span class="math-var">Y</span> = 0.6469<span class="math-var">X</span> - 4.043</strong></p>
+                        <p class="font-bold text-teal-600 bg-teal-50 px-4 py-1.5 rounded-lg border border-teal-200/50" id="regression-r2-text">Coeficiente de Determinación: ~96.2% (<span class="math-var">R</span>²)</p>
+                    </div>
+                </div>
+
+                <!-- Simulator (Col-span 1) -->
+                <div class="flex flex-col gap-6">
+                    <!-- Predictor Panel -->
+                    <div class="glass-card p-6 sm:p-8 rounded-3xl shadow-sm flex-1 flex flex-col justify-between border-t-4 border-t-teal-600">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 bg-teal-50 text-teal-600 rounded-xl">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <h2 class="text-lg font-bold text-slate-900">Simulador Predictivo</h2>
+                            </div>
+                            
+                            <!-- Slider Input -->
+                            <div class="space-y-4 pt-2">
+                                <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Velocidad:</span>
+                                    <span class="text-2xl font-black text-teal-600 font-mono" id="speedValue">100 ppm</span>
+                                </div>
+                                <input type="range" id="speedInput" min="60" max="160" value="100" class="w-full h-3 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-teal-600">
+                            </div>
+
+                            <!-- Result Display -->
+                            <div class="bg-gradient-to-br from-slate-900 via-[#1e293b] to-slate-900 text-white p-6 rounded-2xl text-center shadow-lg relative overflow-hidden">
+                                <span class="text-xs uppercase font-bold tracking-widest text-slate-400 block">Comprensión Estimada</span>
+                                <span class="text-5xl font-black text-emerald-400 block my-3 font-mono" id="predictionResult">60.6%</span>
+                                
+                                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider" id="performanceLevel">
+                                    Nivel
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PESTAÑA 3: MATRIZ DE DATOS -->
+        <section id="tab-database" class="hidden space-y-8 animate-fadeIn">
+            <div class="glass-card p-6 sm:p-8 rounded-3xl shadow-sm">
+                
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <!-- Botonera de Control de Datos -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="addStudentRow()" class="px-4 py-2.5 text-xs sm:text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white rounded-xl shadow transition-colors flex items-center gap-1.5">
+                            ➕ Añadir Alumno
+                        </button>
+                        <button onclick="resetOriginalData()" class="px-4 py-2.5 text-xs sm:text-sm font-bold bg-slate-600 hover:bg-slate-700 text-white rounded-xl shadow transition-colors flex items-center gap-1.5">
+                            🔄 Restablecer Datos Originales
+                        </button>
+                    </div>
+                    
+                    <!-- Filtros Rápidos -->
+                    <div class="flex items-center gap-2 bg-slate-100 p-2 rounded-2xl border border-slate-200/60 shrink-0">
+                        <button onclick="filterTable('todos')" id="btn-todos" class="px-5 py-2 text-sm font-bold rounded-xl transition-all duration-200 shadow-sm bg-white text-slate-800">
+                            Todos
+                        </button>
+                        <button onclick="filterTable('critico')" id="btn-critico" class="px-5 py-2 text-sm font-bold rounded-xl transition-all duration-200 text-slate-500 hover:text-slate-800">
+                            Críticos (< 100 ppm)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto w-full border border-slate-100 rounded-2xl">
+                    <table class="min-w-full divide-y divide-slate-100 text-base">
+                        <thead class="bg-slate-50 text-slate-500 font-bold text-xs text-left uppercase tracking-wider">
+                            <tr>
+                                <th class="px-6 py-4 rounded-l-2xl">ID Estudiante</th>
+                                <th class="px-6 py-4">Velocidad (<span class="math-var">X</span> - ppm)</th>
+                                <th class="px-6 py-4">Comprensión (<span class="math-var">Y</span> - pts / 100)</th>
+                                <th class="px-6 py-4">Clasificación</th>
+                                <th class="px-6 py-4">Residual (&Delta;)</th>
+                                <th class="px-6 py-4 rounded-r-2xl text-center">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700" id="studentsTableBody">
+                            <!-- Inyección dinámica -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PESTAÑA 4: OPERACIONES DE PEARSON Y COVARIANZA -->
+        <section id="tab-pearson" class="hidden space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Columna Izquierda: Acumulaciones de Control -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 border-b border-slate-100 pb-4">
+                            Acumulaciones
+                        </h3>
+
+                        <div class="space-y-4 mt-6">
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700">Muestra (<span class="math-var">n</span>)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-n">15</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700">Sumatoria Velocidad (&Sigma;<span class="math-var">x</span>)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-sumX">1,635</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700">Sumatoria Comprensión (&Sigma;<span class="math-var">y</span>)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-sumY">997</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700 font-mono">Media de X (x̄)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-meanX">109.0</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700 font-mono">Media de Y (ȳ)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-meanY">66.47</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700">Productos Cruzados (&Sigma;<span class="math-var">xy</span>)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-sumXY">113,337</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700">Cuadrados Velocidad (&Sigma;<span class="math-var">x</span><sup>2</sup>)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-sumX2">185,425</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700">Cuadrados Comprensión (&Sigma;<span class="math-var">y</span><sup>2</sup>)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-sumY2">69,401</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700 font-mono">Desviación Típica de X (Sx)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-sdX">21.92</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <span class="text-sm font-bold text-slate-700 font-mono">Desviación Típica de Y (Sy)</span>
+                                <span class="text-base font-black font-mono text-teal-700" id="calc-sdY">14.45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Sustitución y Operaciones Paso a Paso -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-sm lg:col-span-2 space-y-8">
+                    
+                    <!-- SECCIÓN DE COVARIANZA -->
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-extrabold text-slate-900 border-b border-slate-100 pb-2 flex items-center justify-between">
+                            <span>1. Desarrollo de la Covarianza</span>
+                        </h3>
+
+                        <!-- Fórmula Covarianza -->
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/50 space-y-3">
+                            <div class="overflow-x-auto py-2 w-full flex justify-center">
+                                <div class="flex items-center gap-3 font-serif text-base sm:text-lg min-w-max">
+                                    <span class="font-bold text-slate-800">S<sub>xy</sub> = </span>
+                                    <div class="flex flex-col items-center">
+                                        <span class="pb-1 px-4 border-b-2 border-slate-400 font-bold">&Sigma;<span class="math-var">xy</span></span>
+                                        <span class="pt-1 px-4 font-bold"><span class="math-var">n</span></span>
+                                    </div>
+                                    <span class="font-bold text-slate-800">- x̄ &bull; ȳ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sustitución y Operación de la Covarianza -->
+                        <div class="overflow-x-auto py-3 bg-teal-50/50 border border-teal-100 rounded-xl w-full flex justify-center">
+                            <div class="flex flex-col gap-2 font-mono text-sm sm:text-base min-w-max px-4">
+                                <div class="flex items-center">
+                                    <span class="font-bold text-slate-700 mr-2">S<sub>xy</sub> = </span>
+                                    <div class="flex flex-col items-center">
+                                        <span class="pb-1 px-3 border-b border-slate-400 text-center" id="cov-step-num">113,337</span>
+                                        <span class="pt-1 px-3 text-center" id="cov-step-den">15</span>
+                                    </div>
+                                    <span class="font-bold text-slate-700 ml-2" id="cov-step-sub">- (109.00 &bull; 66.47)</span>
+                                </div>
+                                <div class="mt-2 text-center text-teal-800 font-bold" id="cov-step-result">
+                                    S<sub>xy</sub> = 7,555.80 - 7,244.87 = 310.93
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN DE PEARSON: MÉTODO DIRECTO -->
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-extrabold text-slate-900 border-b border-slate-100 pb-2">
+                            <span>2. Pearson: Método Directo Algebraico</span>
+                        </h3>
+
+                        <!-- Ecuación Teórica Estilizada -->
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/50 space-y-3">
+                            <div class="overflow-x-auto py-2 w-full flex justify-center">
+                                <div class="flex items-center gap-3 font-serif text-base sm:text-lg min-w-max">
+                                    <span class="font-bold text-slate-800"><span class="math-var">R</span> = </span>
+                                    <div class="flex flex-col items-center">
+                                        <span class="pb-1.5 px-4 border-b-2 border-slate-400 font-bold"><span class="math-var">n</span>&Sigma;(<span class="math-var">xy</span>) - (&Sigma;<span class="math-var">x</span>)(&Sigma;<span class="math-var">y</span>)</span>
+                                        <span class="pt-1.5 px-4 font-bold">&radic;[<span class="math-var">n</span>&Sigma;<span class="math-var">x</span><sup>2</sup> - (&Sigma;<span class="math-var">x</span>)<sup>2</sup>] [&amp;nbsp;<span class="math-var">n</span>&Sigma;<span class="math-var">y</span><sup>2</sup> - (&Sigma;<span class="math-var">y</span>)<sup>2</sup>]</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sustitución Directa de Valores -->
+                        <div class="overflow-x-auto py-3 bg-teal-50/50 border border-teal-100 rounded-xl w-full flex justify-center">
+                            <div class="flex items-center font-serif text-sm sm:text-base min-w-max px-4">
+                                <span class="font-bold text-slate-700 mr-2"><span class="math-var">R</span> = </span>
+                                <div class="flex flex-col items-center">
+                                    <span class="pb-2 px-3 border-b-2 border-slate-400 text-center" id="formula-step1-num">15(113337) - (1635)(997)</span>
+                                    <span class="pt-2 px-3 text-center" id="formula-step1-den">&radic;[15(185425) - (1635)<sup>2</sup>] &bull; [15(69401) - (997)<sup>2</sup>]</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pasos de Operación -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl space-y-2">
+                                <span class="text-xs uppercase font-extrabold text-indigo-500 tracking-wider block">Numerador</span>
+                                <p class="font-mono text-xs text-slate-600 leading-relaxed" id="step-a-detail">
+                                    15 &bull; 113,337 = 1,700,055<br>
+                                    1,635 &bull; 997 = 1,630,095<br>
+                                    Numerador = 69,960
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl space-y-2">
+                                <span class="text-xs uppercase font-extrabold text-cyan-500 tracking-wider block">Término X</span>
+                                <p class="font-mono text-xs text-slate-600 leading-relaxed" id="step-b-detail">
+                                    15 &bull; 185,425 = 2,781,375<br>
+                                    1,635<sup>2</sup> = 2,673,225<br>
+                                    Término X = 108,150
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl space-y-2">
+                                <span class="text-xs uppercase font-extrabold text-rose-500 tracking-wider block">Término Y</span>
+                                <p class="font-mono text-xs text-slate-600 leading-relaxed" id="step-c-detail">
+                                    15 &bull; 69,401 = 1,041,015<br>
+                                    997<sup>2</sup> = 994,009<br>
+                                    Término Y = 47,006
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl space-y-2">
+                                <span class="text-xs uppercase font-extrabold text-emerald-500 tracking-wider block">Raíz Denominador</span>
+                                <p class="font-mono text-xs text-slate-600 leading-relaxed" id="step-d-detail">
+                                    Producto = 5,083,700,900<br>
+                                    Raíz = 71,300.076
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Resolución Final Directo -->
+                        <div class="bg-gradient-to-r from-teal-900 to-cyan-950 p-6 rounded-2xl text-white flex flex-col sm:flex-row justify-between items-center gap-4 shadow-md">
+                            <div class="space-y-1 text-center sm:text-left">
+                                <span class="text-xs uppercase font-extrabold text-teal-400 tracking-widest block font-bold">División Algebraica</span>
+                                <span class="font-serif italic text-lg sm:text-xl block font-light" id="final-division-text">
+                                    <span class="math-var">R</span> = 69,960 / 71,300.076
+                                </span>
+                            </div>
+                            <div class="text-center sm:text-right">
+                                <span class="text-xs text-slate-300 uppercase tracking-widest block font-bold">Coeficiente Directo</span>
+                                <span class="text-3xl sm:text-4xl font-black text-emerald-400 font-mono" id="calc-final-r"><span class="math-var">R</span> &approx; 0.9812</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN DE PEARSON: MÉTODO POR COVARIANZA -->
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-extrabold text-slate-900 border-b border-slate-100 pb-2">
+                            <span>3. Pearson: Método de Covarianza</span>
+                        </h3>
+
+                        <!-- Fórmula Covarianza R -->
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/50 space-y-3">
+                            <div class="overflow-x-auto py-2 w-full flex justify-center">
+                                <div class="flex items-center gap-3 font-serif text-base sm:text-lg min-w-max">
+                                    <span class="font-bold text-slate-800"><span class="math-var">R</span> = </span>
+                                    <div class="flex flex-col items-center">
+                                        <span class="pb-1 px-4 border-b-2 border-slate-400 font-bold">S<sub>xy</sub></span>
+                                        <span class="pt-1 px-4 font-bold">S<sub>x</sub> &bull; S<sub>y</sub></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sustitución y Cálculo por Covarianza -->
+                        <div class="overflow-x-auto py-3 bg-teal-50/50 border border-teal-100 rounded-xl w-full flex justify-center">
+                            <div class="flex flex-col gap-2 font-mono text-sm sm:text-base min-w-max px-4">
+                                <div class="flex items-center">
+                                    <span class="font-bold text-slate-700 mr-2"><span class="math-var">R</span> = </span>
+                                    <div class="flex flex-col items-center">
+                                        <span class="pb-1 px-3 border-b border-slate-400 text-center" id="r-cov-num">310.93</span>
+                                        <span class="pt-1 px-3 text-center" id="r-cov-den">21.92 &bull; 14.45</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-center text-teal-800 font-bold" id="r-cov-step">
+                                    R = 310.93 / 316.89 = 0.9812
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer General -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+            <p class="font-extrabold text-base text-slate-200">Universidad UTEL — Doctorado en Educación</p>
+            <p class="text-xs text-teal-400 font-bold tracking-wider uppercase mt-4">23 de mayo de 2026</p>
+        </div>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // Copia de los datos originales del entregable UTEL
+        const originalDataset = [
+            { id: "EST-01", x: 70, y: 45, initial: "AC" },
+            { id: "EST-02", x: 85, y: 55, initial: "AA" },
+            { id: "EST-03", x: 95, y: 60, initial: "KS" },
+            { id: "EST-04", x: 110, y: 68, initial: "MG" },
+            { id: "EST-05", x: 120, y: 75, initial: "MS" },
+            { id: "EST-06", x: 80, y: 50, initial: "SB" },
+            { id: "EST-07", x: 90, y: 58, initial: "JC" },
+            { id: "EST-08", x: 100, y: 65, initial: "AP" },
+            { id: "EST-09", x: 115, y: 70, initial: "VS" },
+            { id: "EST-10", x: 130, y: 82, initial: "MC" },
+            { id: "EST-11", x: 75, y: 42, initial: "AS" },
+            { id: "EST-12", x: 105, y: 64, initial: "GB" },
+            { id: "EST-13", x: 125, y: 80, initial: "YV" },
+            { id: "EST-14", x: 140, y: 88, initial: "MB" },
+            { id: "EST-15", x: 150, y: 95, initial: "RA" }
+        ];
+
+        // Base de datos de trabajo editable
+        let dataset = JSON.parse(JSON.stringify(originalDataset));
+
+        // Parámetros dinámicos de regresión lineal
+        let m = 0.6469;
+        let b = -4.043;
+        let currentR = 0.9812;
+
+        // Configuración de fuentes globales para Chart.js
+        Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+
+        // Funciones auxiliares de actualización segura para el DOM
+        function safeSetHTML(id, html) {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = html;
+        }
+
+        function safeSetText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        // Gestor de Pestañas Principales (Tabs)
+        function switchMainTab(targetTabId) {
+            const tabs = ['tab-overview', 'tab-regression', 'tab-database', 'tab-pearson'];
+            
+            tabs.forEach(tabId => {
+                const el = document.getElementById(tabId);
+                if (el) el.classList.add('hidden');
+            });
+            
+            const targetEl = document.getElementById(targetTabId);
+            if (targetEl) targetEl.classList.remove('hidden');
+
+            const btnOverview = document.getElementById('btn-overview');
+            const btnRegression = document.getElementById('btn-regression');
+            const btnDatabase = document.getElementById('btn-database');
+            const btnPearson = document.getElementById('btn-pearson');
+
+            const inactiveClasses = "text-slate-500 hover:text-slate-900 hover:bg-slate-100/80 bg-transparent shadow-none";
+            const activeClasses = "bg-teal-600 text-white shadow-md";
+
+            [btnOverview, btnRegression, btnDatabase, btnPearson].forEach(btn => {
+                if (btn) {
+                    btn.className = btn.className.replace(activeClasses, "").trim() + " " + inactiveClasses;
+                    btn.className = [...new Set(btn.className.split(' '))].join(' ');
+                }
+            });
+
+            let activeBtn;
+            if (targetTabId === 'tab-overview') activeBtn = btnOverview;
+            if (targetTabId === 'tab-regression') activeBtn = btnRegression;
+            if (targetTabId === 'tab-database') activeBtn = btnDatabase;
+            if (targetTabId === 'tab-pearson') activeBtn = btnPearson;
+
+            if (activeBtn) {
+                activeBtn.className = activeBtn.className.replace(inactiveClasses, "").trim() + " " + activeClasses;
+                activeBtn.className = [...new Set(activeBtn.className.split(' '))].join(' ');
+            }
+
+            // Corrección de render para Chart.js al cambiar de pestaña
+            if (targetTabId === 'tab-regression' && chartInstance) {
+                setTimeout(() => {
+                    chartInstance.resize();
+                    chartInstance.update();
+                }, 50);
+            }
+        }
+
+        // Formateador dinámico de miles
+        function formatNumber(num, decimals = 0) {
+            return num.toLocaleString('es-ES', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        // ALGORITMO DE RECALCULO DE PEARSON EN TIEMPO REAL (Seguro y Reactivo)
+        function recalculateAll() {
+            const n = dataset.length;
+
+            if (n < 2) {
+                safeSetHTML("kpi-r", '<span class="math-var">R</span> = N/A');
+                safeSetHTML("calc-final-r", '<span class="math-var">R</span> &approx; N/A');
+                safeSetText("kpi-intensity-label", "Muestra Insuficiente");
+                return;
+            }
+
+            let sumX = 0;
+            let sumY = 0;
+            let sumXY = 0;
+            let sumX2 = 0;
+            let sumY2 = 0;
+
+            dataset.forEach(item => {
+                sumX += item.x;
+                sumY += item.y;
+                sumXY += item.x * item.y;
+                sumX2 += item.x * item.x;
+                sumY2 += item.y * item.y;
+            });
+
+            // Medias
+            const meanX = sumX / n;
+            const meanY = sumY / n;
+
+            // Desviaciones típica y varianzas poblacionales
+            const varianceX = (sumX2 / n) - (meanX * meanX);
+            const varianceY = (sumY2 / n) - (meanY * meanY);
+            const sdX = Math.sqrt(varianceX);
+            const sdY = Math.sqrt(varianceY);
+
+            // Covarianza poblacional
+            const covariance = (sumXY / n) - (meanX * meanY);
+
+            // Paso a Paso de las fórmulas de Pearson
+            const numerator = (n * sumXY) - (sumX * sumY);
+            
+            const termX = (n * sumX2) - (sumX * sumX);
+            const termY = (n * sumY2) - (sumY * sumY);
+            
+            const rootProduct = termX * termY;
+            const denominator = Math.sqrt(rootProduct);
+
+            // Coeficiente de correlación R
+            currentR = denominator !== 0 ? numerator / denominator : 0;
+            const r2 = currentR * currentR;
+
+            // Pendiente e Intercepto para regresión lineal
+            m = termX !== 0 ? numerator / termX : 0;
+            b = meanY - (m * meanX);
+
+            // 1. ACTUALIZAR PANEL DE KPIS (Asignación Segura)
+            safeSetHTML("kpi-r", '<span class="math-var">R</span> = ' + currentR.toFixed(4));
+            safeSetHTML("kpi-n", '<span class="math-var">n</span> = ' + n);
+            safeSetHTML("kpi-mean-x", meanX.toFixed(1) + ' <span class="text-base font-normal text-slate-400 font-sans">ppm</span>');
+            safeSetHTML("kpi-mean-y", meanY.toFixed(1) + ' <span class="text-base font-normal text-slate-400 font-sans">/100</span>');
+            safeSetHTML("kpi-covariance", covariance.toFixed(3));
+
+            // Rango de Datos de las Variables
+            const xValues = dataset.map(item => item.x);
+            const yValues = dataset.map(item => item.y);
+            const minX = Math.min(...xValues);
+            const maxX = Math.max(...xValues);
+            const minY = Math.min(...yValues);
+            const maxY = Math.max(...yValues);
+
+            safeSetText("kpi-range-x", minX + " - " + maxX + " ppm");
+            safeSetText("kpi-range-y", minY + " - " + maxY + " Puntos");
+
+            // Tipo de asociación (Covarianza)
+            const covType = document.getElementById("kpi-cov-type");
+            if (covType) {
+                if (covariance > 0) covType.textContent = "Asociación Directa";
+                else if (covariance < 0) covType.textContent = "Asociación Inversa";
+                else covType.textContent = "Sin Asociación";
+            }
+
+            // Actualizar la intensidad de la correlación de forma pedagógica
+            const intensityLabel = document.getElementById("kpi-intensity-label");
+            if (intensityLabel) {
+                const absR = Math.abs(currentR);
+                if (absR >= 0.9) intensityLabel.textContent = "Casi Perfecta";
+                else if (absR >= 0.7) intensityLabel.textContent = "Fuerte";
+                else if (absR >= 0.4) intensityLabel.textContent = "Moderada";
+                else if (absR >= 0.1) intensityLabel.textContent = "Débil";
+                else intensityLabel.textContent = "Nula/Despreciable";
+            }
+
+            // Actualizar Ecuación Dinámica en Vista General
+            const signB = b >= 0 ? "+" : "-";
+            const absB = Math.abs(b);
+            safeSetHTML("overview-formula", '<span class="math-var">Y</span> = ' + m.toFixed(4) + '<span class="math-var">X</span> ' + signB + ' ' + absB.toFixed(3));
+
+            // 2. ACTUALIZAR TEXTOS DE LA PESTAÑA GRÁFICO
+            safeSetText("legend-n", "n=" + n);
+            safeSetHTML("regression-formula-text", '<span class="math-var">Y</span> = ' + m.toFixed(4) + '<span class="math-var">X</span> ' + signB + ' ' + absB.toFixed(3));
+            safeSetHTML("regression-r2-text", "Ajuste R²: " + (r2 * 100).toFixed(1) + "%");
+
+            // 3. ACTUALIZAR ACUMULACIONES (Pestaña Pearson - Izquierda)
+            safeSetText("calc-n", n);
+            safeSetText("calc-sumX", formatNumber(sumX));
+            safeSetText("calc-sumY", formatNumber(sumY));
+            safeSetText("calc-meanX", formatNumber(meanX, 2));
+            safeSetText("calc-meanY", formatNumber(meanY, 2));
+            safeSetText("calc-sumXY", formatNumber(sumXY));
+            safeSetText("calc-sumX2", formatNumber(sumX2));
+            safeSetText("calc-sumY2", formatNumber(sumY2));
+            safeSetText("calc-sdX", formatNumber(sdX, 3));
+            safeSetText("calc-sdY", formatNumber(sdY, 3));
+
+            // 4. ACTUALIZAR OPERACIÓN DE COVARIANZA
+            safeSetText("cov-step-num", formatNumber(sumXY));
+            safeSetText("cov-step-den", n);
+            safeSetHTML("cov-step-sub", "- (" + formatNumber(meanX, 2) + " &bull; " + formatNumber(meanY, 2) + ")");
+            safeSetHTML("cov-step-result", "S<sub>xy</sub> = " + formatNumber(sumXY / n, 2) + " - " + formatNumber(meanX * meanY, 2) + " = <span class=\"text-teal-600 font-bold\">" + formatNumber(covariance, 3) + "</span>");
+
+            // 5. ACTUALIZAR EXPRESIONES DE OPERACIONES DE PEARSON DIRECTO
+            safeSetHTML("formula-step1-num", n + "(" + formatNumber(sumXY) + ") - (" + formatNumber(sumX) + ")(" + formatNumber(sumY) + ")");
+            safeSetHTML("formula-step1-den", "&radic;[" + n + "(" + formatNumber(sumX2) + ") - (" + formatNumber(sumX) + ")<sup>2</sup>] &bull; [" + n + "(" + formatNumber(sumY2) + ") - (" + formatNumber(sumY) + ")<sup>2</sup>]");
+
+            // Paso A
+            const termANum1 = n * sumXY;
+            const termANum2 = sumX * sumY;
+            safeSetHTML("step-a-detail", n + " &bull; " + formatNumber(sumXY) + " = " + formatNumber(termANum1) + "<br>" + formatNumber(sumX) + " &bull; " + formatNumber(termANum2) + " = " + formatNumber(termANum2) + "<br><strong>Num = " + formatNumber(numerator) + "</strong>");
+
+            // Paso B
+            const termB1 = n * sumX2;
+            const termB2 = sumX * sumX;
+            safeSetHTML("step-b-detail", n + " &bull; " + formatNumber(sumX2) + " = " + formatNumber(termB1) + "<br>" + formatNumber(sumX) + "<sup>2</sup> = " + formatNumber(termB2) + "<br><strong>Term X = " + formatNumber(termX) + "</strong>");
+
+            // Paso C
+            const termC1 = n * sumY2;
+            const termC2 = sumY * sumY;
+            safeSetHTML("step-c-detail", n + " &bull; " + formatNumber(sumY2) + " = " + formatNumber(termC1) + "<br>" + formatNumber(sumY) + "<sup>2</sup> = " + formatNumber(termC2) + "<br><strong>Term Y = " + formatNumber(termY) + "</strong>");
+
+            // Paso D
+            safeSetHTML("step-d-detail", "Prod = " + formatNumber(rootProduct) + "<br>Raíz = " + formatNumber(denominator, 3));
+
+            // Paso Final Directo
+            safeSetHTML("final-division-text", "<span class=\"math-var\">R</span> = " + formatNumber(numerator) + " / " + formatNumber(denominator, 3));
+            safeSetHTML("calc-final-r", "<span class=\"math-var\">R</span> &approx; " + currentR.toFixed(4));
+
+            // 6. ACTUALIZAR EXPRESIONES PEARSON POR COVARIANZA
+            safeSetText("r-cov-num", formatNumber(covariance, 3));
+            safeSetHTML("r-cov-den", formatNumber(sdX, 3) + " &bull; " + formatNumber(sdY, 3));
+            safeSetHTML("r-cov-step", "R = " + formatNumber(covariance, 3) + " / " + formatNumber(sdX * sdY, 3) + " = <span class=\"text-teal-600 font-bold\">" + currentR.toFixed(4) + "</span>");
+
+            // 7. ACTUALIZAR GRÁFICO (Chart.js)
+            updateChartData(minX, maxX);
+
+            // 8. ACTUALIZAR PREDICTOR DEL SIMULADOR
+            updatePrediction();
+        }
+
+        // Cargar Tabla de Datos Editable
+        function loadTableData(filterType = 'todos') {
+            const tableBody = document.getElementById("studentsTableBody");
+            if (!tableBody) return;
+            tableBody.innerHTML = "";
+
+            const filteredData = filterType === 'critico' 
+                ? dataset.filter(item => item.x < 100)
+                : dataset;
+
+            filteredData.forEach((item, index) => {
+                const yPred = (m * item.x + b).toFixed(1);
+                const diff = (item.y - yPred).toFixed(1);
+                
+                let statusBadge = '';
+                let progressColor = 'from-teal-400 to-teal-500';
+                let avatarBg = '';
+                
+                if (item.x < 90) {
+                    statusBadge = '<span class="inline-flex items-center px-3 py-1 text-xs font-black rounded-lg bg-rose-50 text-rose-600 border border-rose-200 uppercase tracking-wider">Bajo</span>';
+                    progressColor = 'from-rose-400 to-rose-500';
+                    avatarBg = 'from-rose-500 to-pink-500';
+                } else if (item.x < 110) {
+                    statusBadge = '<span class="inline-flex items-center px-3 py-1 text-xs font-black rounded-lg bg-amber-50 text-amber-600 border border-amber-200 uppercase tracking-wider">Medio</span>';
+                    progressColor = 'from-amber-400 to-amber-500';
+                    avatarBg = 'from-amber-500 to-yellow-500';
+                } else {
+                    statusBadge = '<span class="inline-flex items-center px-3 py-1 text-xs font-black rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200 uppercase tracking-wider">Alto</span>';
+                    progressColor = 'from-emerald-400 to-teal-500';
+                    avatarBg = 'from-teal-500 to-cyan-500';
+                }
+
+                const realIndex = dataset.findIndex(d => d.id === item.id);
+
+                const row = document.createElement("tr");
+                row.className = "hover:bg-slate-50/80 transition-all duration-150";
+                row.innerHTML = `
+                    <td class="px-6 py-4 flex items-center gap-3 min-w-[150px]">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${avatarBg} text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+                            ${item.initial}
+                        </div>
+                        <div>
+                            <span class="font-extrabold text-slate-800 block text-base">${item.id}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 min-w-[140px]">
+                        <div class="relative rounded-xl shadow-sm">
+                            <input type="number" value="${item.x}" min="1" max="300" 
+                                   oninput="updateValue(${realIndex}, 'x', this.value)" 
+                                   class="focus:ring-2 focus:ring-teal-500 focus:border-teal-500 block w-full px-3 py-2 text-base font-bold text-slate-800 border-slate-200 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors">
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 min-w-[140px]">
+                        <div class="relative rounded-xl shadow-sm">
+                            <input type="number" value="${item.y}" min="0" max="100" 
+                                   oninput="updateValue(${realIndex}, 'y', this.value)" 
+                                   class="focus:ring-2 focus:ring-teal-500 focus:border-teal-500 block w-full px-3 py-2 text-base font-bold text-slate-800 border-slate-200 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors">
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 min-w-[160px]">${statusBadge}</td>
+                    <td class="px-6 py-4 min-w-[150px]">
+                        <span class="text-xs font-bold text-slate-500 font-mono">Δ ${diff > 0 ? '+' : ''}${diff}</span>
+                    </td>
+                    <td class="px-6 py-4 text-center min-w-[100px]">
+                        <button onclick="removeStudentRow('${item.id}')" class="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Modificar valores
+        function updateValue(index, field, value) {
+            const parsedVal = parseInt(value);
+            if (!isNaN(parsedVal)) {
+                dataset[index][field] = parsedVal;
+                recalculateAll();
+                
+                const yPred = (m * dataset[index].x + b).toFixed(1);
+                const diff = (dataset[index].y - yPred).toFixed(1);
+                const row = document.getElementById("studentsTableBody").children[index];
+                if (row) {
+                    const devCell = row.children[4];
+                    if (devCell) {
+                        devCell.innerHTML = `<span class="text-xs font-bold text-slate-500 font-mono">Δ ${diff > 0 ? '+' : ''}${diff}</span>`;
+                    }
+                }
+            }
+        }
+
+        // Agregar fila
+        function addStudentRow() {
+            const nextIndex = dataset.length + 1;
+            const paddedNum = String(nextIndex).padStart(2, '0');
+            const newId = `EST-${paddedNum}`;
+            dataset.push({ id: newId, x: 100, y: 60, initial: "NL" });
+            recalculateAll();
+            loadTableData();
+        }
+
+        // Eliminar fila
+        function removeStudentRow(id) {
+            dataset = dataset.filter(item => item.id !== id);
+            recalculateAll();
+            loadTableData();
+        }
+
+        // Restablecer
+        function resetOriginalData() {
+            dataset = JSON.parse(JSON.stringify(originalDataset));
+            recalculateAll();
+            loadTableData();
+        }
+
+        // Filtros
+        function filterTable(type) {
+            loadTableData(type);
+            const btnTodos = document.getElementById("btn-todos");
+            const btnCritico = document.getElementById("btn-critico");
+
+            if(type === 'todos') {
+                if (btnTodos) btnTodos.className = "px-5 py-2 text-sm font-bold rounded-xl transition-all duration-200 shadow-sm bg-white text-slate-800 border border-slate-200/20";
+                if (btnCritico) btnCritico.className = "px-5 py-2 text-sm font-bold rounded-xl transition-all duration-200 text-slate-500 hover:text-slate-800";
+            } else {
+                if (btnTodos) btnTodos.className = "px-5 py-2 text-sm font-bold rounded-xl transition-all duration-200 text-slate-500 hover:text-slate-800";
+                if (btnCritico) btnCritico.className = "px-5 py-2 text-sm font-bold rounded-xl transition-all duration-200 shadow-sm bg-white text-slate-800 border border-slate-200/20";
+            }
+        }
+
+        // Inicialización de Gráfico
+        let chartInstance;
+        function initChart() {
+            const ctx = document.getElementById('readingChart');
+            if (!ctx) return;
+            const context2d = ctx.getContext('2d');
+            
+            const linePoints = [];
+            for (let val = 60; val <= 160; val += 5) {
+                linePoints.push({ x: val, y: parseFloat((m * val + b).toFixed(2)) });
+            }
+
+            const dataPoints = dataset.map(item => ({ x: item.x, y: item.y }));
+
+            chartInstance = new Chart(context2d, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Puntos',
+                            data: dataPoints,
+                            backgroundColor: 'rgba(20, 184, 166, 0.9)',
+                            borderColor: '#ffffff',
+                            borderWidth: 2,
+                            pointRadius: 8,
+                            pointHoverRadius: 11,
+                            pointHoverBackgroundColor: '#0f172a',
+                            pointHoverBorderColor: '#14b8a6',
+                            pointHoverBorderWidth: 3
+                        },
+                        {
+                            label: 'Línea de Ajuste',
+                            data: linePoints,
+                            type: 'line',
+                            borderColor: 'rgba(244, 63, 94, 0.95)',
+                            borderWidth: 3,
+                            fill: false,
+                            pointRadius: 0,
+                            borderDash: [5, 5],
+                            tension: 0.1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            titleFont: { size: 14, weight: 'bold', family: 'Arial' },
+                            bodyFont: { size: 13, family: 'Arial' },
+                            padding: 14,
+                            cornerRadius: 12,
+                            callbacks: {
+                                label: function(context) {
+                                    if(context.datasetIndex === 0) {
+                                        return " Velocidad: " + context.raw.x + " ppm — Comprensión: " + context.raw.y + "/100";
+                                    }
+                                    return " Ajuste Teórico: Y = " + context.raw.y + "%";
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            min: 50,
+                            max: 180,
+                            title: {
+                                display: true,
+                                text: 'Velocidad (X - ppm)',
+                                font: {
+                                    size: 13,
+                                    weight: 'bold',
+                                    family: 'Arial'
+                                },
+                                color: '#475569'
+                            },
+                            ticks: {
+                                color: '#64748b',
+                                font: { family: 'Arial', weight: '600', size: 12 }
+                            }
+                        },
+                        y: {
+                            min: 20,
+                            max: 110,
+                            title: {
+                                display: true,
+                                text: 'Comprensión (Y - %)',
+                                font: {
+                                    size: 13,
+                                    weight: 'bold',
+                                    family: 'Arial'
+                                },
+                                color: '#475569'
+                            },
+                            ticks: {
+                                color: '#64748b',
+                                font: { family: 'Arial', weight: '600', size: 12 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Actualizar datos de gráfico
+        function updateChartData(minX, maxX) {
+            if (!chartInstance) return;
+
+            chartInstance.options.scales.x.min = Math.max(0, minX - 15);
+            chartInstance.options.scales.x.max = maxX + 15;
+            chartInstance.data.datasets[0].data = dataset.map(item => ({ x: item.x, y: item.y }));
+
+            const linePoints = [];
+            const step = (maxX - minX) / 10 || 5;
+            for (let val = minX - 10; val <= maxX + 10; val += step) {
+                linePoints.push({ x: val, y: parseFloat((m * val + b).toFixed(2)) });
+            }
+            chartInstance.data.datasets[1].data = linePoints;
+            chartInstance.update();
+        }
+
+        // Actualizar simulador
+        const speedInput = document.getElementById("speedInput");
+        const speedValue = document.getElementById("speedValue");
+        const predictionResult = document.getElementById("predictionResult");
+        const performanceLevel = document.getElementById("performanceLevel");
+
+        function updatePrediction() {
+            if (!speedInput) return;
+            const val = parseInt(speedInput.value);
+            if (speedValue) speedValue.textContent = val + " ppm";
+            
+            let rawPrediction = m * val + b;
+            if (rawPrediction < 0) rawPrediction = 0;
+            if (rawPrediction > 100) rawPrediction = 100;
+            
+            if (predictionResult) predictionResult.textContent = rawPrediction.toFixed(1) + "%";
+
+            if (performanceLevel) {
+                if (val < 90) {
+                    performanceLevel.textContent = "Bajo";
+                    performanceLevel.className = "inline-flex items-center px-4 py-1.5 rounded-full text-xs font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase tracking-wider";
+                } else if (val < 110) {
+                    performanceLevel.textContent = "Medio";
+                    performanceLevel.className = "inline-flex items-center px-4 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider";
+                } else {
+                    performanceLevel.textContent = "Alto";
+                    performanceLevel.className = "inline-flex items-center px-4 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase tracking-wider";
+                }
+            }
+        }
+
+        if (speedInput) {
+            speedInput.addEventListener("input", updatePrediction);
+        }
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            recalculateAll();
+            loadTableData();
+        });
+    </script>
+</body>
+</html>
